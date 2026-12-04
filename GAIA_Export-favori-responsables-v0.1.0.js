@@ -601,7 +601,7 @@
       panneau: {
         // Largeur confortable pour le tableau des structures, puis largeur
         // réduite lorsque le tableau disparaît et que les groupes/actions sont affichés.
-        largeurSelectionStructures: "min(600px, calc(100vw - 50px))",
+        largeurSelectionStructures: "min(620px, calc(100vw - 50px))",
         largeurApresSelection: "min(520px, calc(100vw - 50px))",
         hauteur: "fit-content",
         // Utiliser presque toute la hauteur disponible pour limiter
