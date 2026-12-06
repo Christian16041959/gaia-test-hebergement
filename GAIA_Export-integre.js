@@ -1,4 +1,4 @@
-// GAIA_Export-integre-v15.6.1-test — correction de la requête de date GitHub
+// GAIA_Export-integre-v15.6.2-test — correction de la requête de date GitHub
 // Base : GAIA_Export-integre-v15.5.0-test.js. Version indépendante ; les versions précédentes restent intactes.
 (async () => {
   // =====================================================
@@ -7,7 +7,7 @@
   // L'horodatage de création sert à distinguer un test console
   // d'une version effectivement publiée après cette création.
   const IDENTIFICATION_VERSION = {
-    version: "v15.6.1-test",
+    version: "v15.6.2-test",
     creeeLe: "2026-12-06T15:38:00Z",
     depotGitHub:
       "https://api.github.com/repos/Christian16041959/gaia-test-hebergement/commits",
