@@ -1,5 +1,5 @@
-// GAIA_Export-integre-v15.6.7
-// Base : GAIA_Export-integre-v15.6.6.js. Version indépendante ; les versions précédentes restent intactes.
+// GAIA_Export-integre-v15.6.8
+// Base : GAIA_Export-integre-v15.6.7. Version de test indépendante ; la version stable reste intacte.
 (async () => {
   // =====================================================
   // IDENTIFICATION DE LA VERSION ET DE SA PUBLICATION
@@ -7,7 +7,7 @@
   // L'horodatage de création sert à distinguer un test console
   // d'une version effectivement publiée après cette création.
   const IDENTIFICATION_VERSION = {
-    version: "v15.6.7",
+    version: "v15.6.8",
     creeeLe: "2026-12-07T18:38:00Z", // attention l'heure doit etre heure de création -1H
     depotGitHub:
       "https://api.github.com/repos/Christian16041959/gaia-test-hebergement/commits",
@@ -251,7 +251,8 @@
           "Prénom",
           "Civilité",
           "Téléphone",
-          "E-mail",
+          "Email personnel",
+          "Email Croix-Rouge",
           "Date d'entrée CRF",
           "Ville",
           "Structure d'adhésion",
@@ -930,7 +931,7 @@
     },
     largeursColonnes: {
       //benevoles: [18, 22, 20, 16, 18, 30, 20, 22, 30, 9, 9, 18, 18],
-      benevoles: [15, 22, 20, 10, 11, 30, 16, 22, 30, 9, 9, 18, 18],
+      benevoles: [15, 22, 20, 10, 11, 28, 28, 16, 22, 30, 9, 9, 18, 18],
       formations: [16, 18, 16, 14, 14, 28, 16, 16],
       actions: [18, 22, 20, 16, 20, 35, 30, 35],
       statistiques: [42, 30],
@@ -1754,9 +1755,9 @@
     );
     // Conserver les numéros de téléphone au format texte
     ws1.getColumn(5).numFmt = "@";
-    ws1.getColumn(7).numFmt = "dd/mm/yyyy";
-    ws1.getColumn(10).numFmt = "0";
+    ws1.getColumn(8).numFmt = "dd/mm/yyyy";
     ws1.getColumn(11).numFmt = "0";
+    ws1.getColumn(12).numFmt = "0";
 
     // =====================================================
     // ONGLET 2 : FORMATIONS
@@ -2278,7 +2279,7 @@
 
     const years = {};
 
-    // La date d'entrée (v[6]) est normalement un objet Date,
+    // La date d'entrée (v[7]) est normalement un objet Date,
     // car elle est convertie par dateExcel() lors de la lecture de la fiche.
     // Accepter également les formats texte ISO et JJ/MM/AAAA pour rester robuste.
     function extraireAnneeDateEntree(valeur) {
@@ -2299,7 +2300,7 @@
     }
 
     volunteers.forEach((v) => {
-      const year = extraireAnneeDateEntree(v[6]);
+      const year = extraireAnneeDateEntree(v[7]);
 
       if (year) {
         years[year] = (years[year] || 0) + 1;
@@ -5604,7 +5605,8 @@
           telephone = "0" + telephone;
         }
 
-        const email = medias.find((m) => m.medCd === "MAI")?.valeur || "";
+        const emailPersonnel = String(medias.find((m) => m.medCd === "MAI")?.valeur || "").trim();
+        const emailCrf = String(infos.emailCrf || "").trim();
 
         const civilite =
           {
@@ -5665,7 +5667,8 @@
           prenom,
           civilite,
           telephone,
-          email,
+          emailPersonnel,
+          emailCrf,
           dateExcel(contact.dateEntreeCrf || infos.dateEntreeCrf),
           p.ville || "",
           p.nomStructureAdh || "",
