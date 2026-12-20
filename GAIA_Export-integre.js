@@ -1,5 +1,5 @@
 // GAIA_Export-integre-v15.6.8
-// Base : GAIA_Export-integre-v15.6.7. Version de test indépendante ; la version stable reste intacte.
+// Base : GAIA_Export-integre-v15.6.7. Nouvelle version de référence.
 (async () => {
   // =====================================================
   // IDENTIFICATION DE LA VERSION ET DE SA PUBLICATION
@@ -8,7 +8,7 @@
   // d'une version effectivement publiée après cette création.
   const IDENTIFICATION_VERSION = {
     version: "v15.6.8",
-    creeeLe: "2026-12-07T18:38:00Z", // attention l'heure doit etre heure de création -1H
+    creeeLe: "2026-12-20T16:35:00Z", // attention l'heure doit etre heure de création -1H
     depotGitHub:
       "https://api.github.com/repos/Christian16041959/gaia-test-hebergement/commits",
     cheminFichier: "GAIA_Export-integre.js",
